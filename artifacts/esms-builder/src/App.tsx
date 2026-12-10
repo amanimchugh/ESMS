@@ -2867,7 +2867,7 @@ function useGuide(id) {
 function GuidelinesPanel({ guideId, onClose }) {
   const { t, lang } = useLang();
   const guide = useGuide(guideId);
-  const guidelinesPdfUrl = lang === "fr" ? "/ROGEAP_ESMS-Guidelines_FR.pdf" : "/ROGEAP_ESMS-Guidelines_EN.pdf";
+  const guidelinesPdfUrl = `${import.meta.env.BASE_URL}${lang === "fr" ? "ROGEAP_ESMS-Guidelines_FR.pdf" : "ROGEAP_ESMS-Guidelines_EN.pdf"}`;
   const guidelinesPdfLabel = lang === "fr"
     ? "Lignes directrices SGSE ROGEAP — Secteur solaire hors réseau (PDF)"
     : lang === "pt"

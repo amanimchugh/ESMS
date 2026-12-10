@@ -2,6 +2,9 @@
 
 # compiled output
 dist
+!artifacts/esms-builder/dist/
+!artifacts/esms-builder/dist/public/
+!artifacts/esms-builder/dist/public/**
 tmp
 out-tsc
 *.tsbuildinfo

@@ -84,9 +84,8 @@ html, body { margin: 0; padding: 0; height: 100%; }
     align-items: center;
     gap: 10px;
     /* push content below notch/status bar */
-    padding: env(safe-area-inset-top, 0px) 12px 0;
-    height: calc(54px + env(safe-area-inset-top, 0px));
-    min-height: calc(54px + env(safe-area-inset-top, 0px));
+    padding: calc(4px + env(safe-area-inset-top, 0px)) 12px 4px;
+    min-height: calc(58px + env(safe-area-inset-top, 0px));
     background: #0D2038;
     position: sticky;
     top: 0;

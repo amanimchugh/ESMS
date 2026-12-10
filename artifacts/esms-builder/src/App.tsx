@@ -2336,10 +2336,14 @@ function Welcome({ esmsData, setActive, openGuide, nav }) {
   return (
     <div>
       <div style={{ display:"flex", gap:14, marginBottom:24, flexWrap:"wrap" }}>
-        <div style={{ flex:"1 1 200px", background:`linear-gradient(135deg,${C.navy},${C.navyLight})`, borderRadius:14, padding:"20px 22px", color:"white" }}>
-          <div style={{ fontSize:28 }}>☀️</div>
-          <div style={{ fontWeight:700, fontSize:17, margin:"8px 0 4px", fontFamily:F.d }}>OGS ESMS Builder</div>
-          <div style={{ fontSize:11, opacity:0.7 }}>ROGEAP-aligned | IFC Performance Standards</div>
+        <div style={{ flex:"1 1 200px", background:`linear-gradient(135deg,${C.navy},${C.navyLight})`, borderRadius:14, padding:"18px 22px", color:"white" }}>
+          <img
+            src={`${import.meta.env.BASE_URL}rogeap-logo.png`}
+            alt="ECOWAS ROGEAP"
+            style={{ height:46, width:"auto", maxWidth:"100%", borderRadius:6, display:"block", border:"1px solid rgba(255,255,255,0.12)" }}
+          />
+          <div style={{ fontWeight:700, fontSize:18, margin:"10px 0 4px", fontFamily:F.d }}>{t("appName")}</div>
+          <div style={{ fontSize:11, opacity:0.75 }}>ROGEAP-aligned | IFC Performance Standards</div>
         </div>
         <div style={{ flex:"1 1 190px", ...S.card, padding:"20px 22px" }}>
           <div style={{ fontWeight:700, fontSize:14, color:C.text, marginBottom:8 }}>{t("welcomeSectionsActive")}</div>
@@ -4199,9 +4203,16 @@ export default function App() {
           style={{ background:"none", border:"none", color:"white", cursor:"pointer", fontSize:22, padding:"0 4px", flexShrink:0, lineHeight:1, display:"flex", alignItems:"center", justifyContent:"center", width:44, height:44 }}>
           {sidebarOpen ? "✕" : "☰"}
         </button>
-        <span style={{ color:"white", fontWeight:700, fontSize:14, fontFamily:F.d, flex:1, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
-          🌿 {t("appName")}
-        </span>
+        <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-start", justifyContent:"center", gap:2, flex:1, minWidth:0 }}>
+          <img
+            src={`${import.meta.env.BASE_URL}rogeap-logo.png`}
+            alt="ECOWAS ROGEAP"
+            style={{ height:24, width:"auto", maxWidth:140, borderRadius:4, display:"block" }}
+          />
+          <span style={{ color:"white", fontWeight:700, fontSize:12, fontFamily:F.d, lineHeight:1.15, whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis", maxWidth:"100%" }}>
+            {t("appName")}
+          </span>
+        </div>
         <select value={lang} onChange={e => setLang(e.target.value)}
           aria-label="Language"
           style={{ background:"rgba(255,255,255,0.12)", border:"1px solid rgba(255,255,255,0.25)", borderRadius:6, color:"white", fontSize:12, cursor:"pointer", fontFamily:F.b, outline:"none", padding:"4px 6px", maxWidth:110 }}>
@@ -4225,10 +4236,20 @@ export default function App() {
         style={{ width:sidebarOpen?260:56, flexShrink:0, background:C.navyDark, display:"flex", flexDirection:"column", transition:"width 0.2s ease", overflow:"hidden" }}>
 
         {/* Sidebar header */}
-        <div style={{ padding:sidebarOpen?"16px 12px":"12px 6px", borderBottom:"1px solid rgba(255,255,255,0.1)" }}>
-          <div style={{ display:"flex", alignItems:"center", gap:9, justifyContent:sidebarOpen?"flex-start":"center" }}>
-            {sidebarOpen && <span style={{ fontSize:19, flexShrink:0 }}>🌿</span>}
-            {sidebarOpen && <span style={{ color:"white", fontWeight:700, fontSize:14, fontFamily:F.d, whiteSpace:"nowrap", flex:1 }}>{t("appName")}</span>}
+        <div style={{ padding:sidebarOpen?"14px 12px":"12px 6px", borderBottom:"1px solid rgba(255,255,255,0.1)" }}>
+          <div style={{ display:"flex", alignItems:sidebarOpen?"flex-start":"center", gap:8, justifyContent:sidebarOpen?"space-between":"center" }}>
+            {sidebarOpen && (
+              <div style={{ flex:1, minWidth:0 }}>
+                <img
+                  src={`${import.meta.env.BASE_URL}rogeap-logo.png`}
+                  alt="ECOWAS ROGEAP"
+                  style={{ width:"100%", maxWidth:184, height:"auto", borderRadius:7, display:"block", border:"1px solid rgba(255,255,255,0.12)" }}
+                />
+                <div style={{ color:"white", fontWeight:700, fontSize:15, fontFamily:F.d, marginTop:7, letterSpacing:"0.2px", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis" }}>
+                  {t("appName")}
+                </div>
+              </div>
+            )}
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               aria-label={sidebarOpen ? t("collapseNav") : t("expandNav")}
